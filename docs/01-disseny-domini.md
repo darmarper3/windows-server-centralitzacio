@@ -26,21 +26,19 @@ Se han estudiado los mecanismos de integración para una red heterogénea:
 ### B. Estructura de Unidades Organizativas (OUs) y Departamentos
 Basado en los **cinco departamentos oficiales de la empresa** (*Dirección, Administración, Comercial, Producción y SAT*), se diseña la jerarquía lógica de OUs preparada para el siguiente lliurament:
 
-```text
-dario.local
-└── OU_Corporacion
-    ├── OU_Direccion (OU_Usuarios_Direccion / OU_Equips_Direccion)
-    ├── OU_Administracion (OU_Usuarios_Admin / OU_Equips_Admin)
-    ├── OU_Comercial (OU_Usuarios_Comercial / OU_Equips_Comercial)
-    ├── OU_Produccion (OU_Usuarios_Produccion / OU_Equips_Produccion)
-    ├── OU_SAT (OU_Usuarios_SAT / OU_Equips_SAT)
-    └── OU_Servidores
-```
+* `dario.local`
+  * `OU_Corporacion`
+    * `OU_Direccion` (Usuarios y Equipos de Dirección)
+    * `OU_Administracion` (Usuarios y Equipos de Administración)
+    * `OU_Comercial` (Usuarios y Equipos de Comercial)
+    * `OU_Produccion` (Usuarios y Equipos de Producción)
+    * `OU_SAT` (Usuarios y Equipos de SAT)
+    * `OU_Servidores`
 
 ### C. Topología de Máquinas Virtuales
 | Hostname / VM (VirtualBox) | Sistema Operativo | Dirección IP | Gateway / DNS | Estado Actual en Lliurament 1 |
 | :--- | :--- | :--- | :--- | :--- |
-| **win-srvv** (Servidor) | Windows Server 2025 | `192.168.26.6/24` (Estática) | GW: `192.168.26.1`<br>DNS: `127.0.0.1` | Servidor auditado, con IP configurada, **sin roles de AD DS ni DNS instalados todavía**. |
+| **win-srvv** (Servidor) | Windows Server 2025 | `192.168.26.6/24` (Estática) | GW: `192.168.26.1`<br>DNS: `127.0.0.1` | Servidor auditado, con IP configurada, sin roles de AD DS ni DNS instalados todavía. |
 | **win-cli** (Cliente) | Windows 11 Pro | `192.168.26.50 - 250` (Dinámica DHCP) | GW: `192.168.26.1`<br>DNS: `192.168.26.6` y `8.8.8.8` | Cliente de pruebas operativo en la red local. |
 
 ---
@@ -49,16 +47,20 @@ dario.local
 
 Previo a la instalación de roles, se comprueba que la infraestructura de red básica responde correctamente:
 1. Configuración IP estática en `win-srvv` (`192.168.26.6`) y recepción de IP por DHCP en `win-cli` (dentro del rango `192.168.26.50 - 250`).
-2. **Prueba de comunicación (`ping`):** Envío de paquetes ICMP entre el cliente (`win-cli`) y el servidor (`192.168.26.6`) para validar la conectividad a nivel de red.
-3. **Resolución de nombres (`nslookup google.es`):** Ejecución del comando `nslookup google.es` tanto en el servidor como en el cliente para verificar que la pila de red y el tráfico de resolución de nombres externo funcionan correctamente a través del DNS asignado actualmente.
+2. **Prueba de comunicación (`ping`):** Envío de paquetes ICMP bidireccionales entre el servidor y el cliente para validar la conectividad de red.
+3. **Resolución de nombres (`nslookup google.es`):** Comprobación del tráfico de resolución de nombres externo.
 
 - **Evidencias de Configuración IP (`ipconfig /all`):**
   > ![IPConfig Servidor](../evidencias/01/t1-ipconfig_winsrvv.png)
   > ![IPConfig Cliente](../evidencias/01/t1-ipconfig_wincli.png)
 
-- **Evidencias de Conectividad y Resolución:**
-  > ![Ping Comunicacion](../evidencias/01/t1-ping_comunicacion.png)
-  > ![Nslookup Resolución](../evidencias/01/t1-nslookup_resolucion.png)
+- **Evidencias de Conectividad (Ping):**
+  > ![Ping Servidor](../evidencias/01/t1-ping_winsrvv.png)
+  > ![Ping Cliente](../evidencias/01/t1-ping_wincli.png)
+
+- **Evidencias de Resolución de Nombres (Nslookup):**
+  > ![Nslookup Servidor](../evidencias/01/t1-nslookup_winsrvv.png)
+  > ![Nslookup Cliente](../evidencias/01/t1-nslookup_wincli.png)
 
 *Nota técnica:* «Para comprobar la futura integración, se configuró provisionalmente el cliente apuntando a la IP del servidor (`192.168.26.6`), verificando que la pila de red del sistema responde correctamente a las peticiones de resolución antes de levantar el rol definitivo de AD DS en el siguiente lliurament».
 
