@@ -79,7 +79,6 @@ Se han unido dos equipos con Windows 11 (`win-cli` y `win-cli2`) al dominio corp
   > ![Inici de sessió correcte en clients](../evidencias/02/t2-login_usuarios_wincli.png)
 
 - **Prueba negativa (Bloqueo de cuenta tras superar 4 intentos fallidos):**
-  > ![Missatge de compte bloquejat](../evidencias/02/t2-bloqueo_cuenta_wincli.png)
   > ![Bloqueig addicional en client](../evidencias/02/t2-bloqueo_cuenta_wincli2.png)
 
 ---
